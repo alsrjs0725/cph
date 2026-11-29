@@ -432,6 +432,21 @@
                     "default": false,
                     "description": "Replace $var$ in the template file with its value. For example, replace $url$ with the problem's url. For more information, please refer to the user guide."
                 },
+                "cph.general.saveProblemStatement": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Save the problem statement sent by Competitive Companion as an HTML file in the .cph folder, and add a comment with its path at the top of newly created source files."
+                },
+                "cph.general.statementTranslateCommand": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "Shell command run in the background after a problem statement is saved, e.g. to translate it with an LLM CLI. Placeholders (inserted already quoted): `${statement}` statement HTML path, `${output}` where the result should go, `${src}` source file, `${url}` problem URL. If the command does not write `${output}` itself, its stdout is saved there. Example: `claude -p 'Translate this problem statement to Korean Markdown. Keep TeX formulas as is.' < ${statement}`. Empty disables it."
+                },
+                "cph.general.statementTranslateExtension": {
+                    "type": "string",
+                    "default": "md",
+                    "description": "File extension of the translated statement (.cph/<source>.statement.translated.<ext>)."
+                },
                 "cph.general.autoShowJudge": {
                     "type": "boolean",
                     "default": true,

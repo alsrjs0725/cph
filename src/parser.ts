@@ -28,6 +28,15 @@ export const getProbSaveLocation = (srcPath: string): string => {
     return path.join(cphFolder, baseProbName);
 };
 
+/**
+ * Get the location to save the problem statement (HTML) for a source. It lives
+ * next to the `.prob` file, named after the source file.
+ */
+export const getStatementSaveLocation = (srcPath: string): string => {
+    const probFolder = path.dirname(getProbSaveLocation(srcPath));
+    return path.join(probFolder, `${path.basename(srcPath)}.statement.html`);
+};
+
 /** Get the problem for a source, `null` if does not exist on the filesystem. */
 export const getProblem = (srcPath: string): Problem | null => {
     const probPath = getProbSaveLocation(srcPath);
@@ -41,7 +50,7 @@ export const getProblem = (srcPath: string): Problem | null => {
 };
 
 /** Save the problem (metadata) */
-export const saveProblem = (srcPath: string, problem: Problem) => {
+const ensureCphFolder = (srcPath: string) => {
     const srcFolder = path.dirname(srcPath);
     const cphFolder = path.join(srcFolder, '.cph');
 
@@ -49,6 +58,18 @@ export const saveProblem = (srcPath: string, problem: Problem) => {
         globalThis.logger.log('Making .cph folder');
         fs.mkdirSync(cphFolder);
     }
+};
+
+/** Save the problem statement HTML and return the path it was saved to. */
+export const saveStatement = (srcPath: string, statement: string): string => {
+    ensureCphFolder(srcPath);
+    const statementPath = getStatementSaveLocation(srcPath);
+    fs.writeFileSync(statementPath, statement);
+    return statementPath;
+};
+
+export const saveProblem = (srcPath: string, problem: Problem) => {
+    ensureCphFolder(srcPath);
 
     const probPath = getProbSaveLocation(srcPath);
     try {
