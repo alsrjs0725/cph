@@ -64,7 +64,8 @@ export type prefSection =
     | 'general.statementTranslateExtension'
     | 'general.remoteServerAddress'
     | 'general.showLiveUserCount'
-    | 'general.hideOutputDifference';
+    | 'general.hideOutputDifference'
+    | 'general.preSubmitCommands';
 
 export type Language = {
     name: LangNames;

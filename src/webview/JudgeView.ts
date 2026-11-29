@@ -93,7 +93,15 @@ class JudgeViewProvider implements vscode.WebviewViewProvider {
                     }
 
                     case 'submitCf': {
-                        storeSubmitProblem(message.problem);
+                        try {
+                            await storeSubmitProblem(message.problem);
+                        } catch (err) {
+                            globalThis.logger.error(err);
+                            this.extensionToJudgeViewMessage({
+                                command: 'submit-finished',
+                            });
+                            break;
+                        }
                         if (hasSubmitServerFailed()) {
                             this.extensionToJudgeViewMessage({
                                 command: 'submit-server-failed',
@@ -104,7 +112,15 @@ class JudgeViewProvider implements vscode.WebviewViewProvider {
                     }
 
                     case 'submitCSES': {
-                        storeSubmitProblem(message.problem);
+                        try {
+                            await storeSubmitProblem(message.problem);
+                        } catch (err) {
+                            globalThis.logger.error(err);
+                            this.extensionToJudgeViewMessage({
+                                command: 'submit-finished',
+                            });
+                            break;
+                        }
                         if (hasSubmitServerFailed()) {
                             this.extensionToJudgeViewMessage({
                                 command: 'submit-server-failed',

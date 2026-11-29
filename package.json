@@ -387,6 +387,14 @@
                     ],
                     "description": "%cph.general.defaultLanguage.description%"
                 },
+                "cph.general.preSubmitCommands": {
+                    "type": "object",
+                    "default": {},
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "markdownDescription": "%cph.general.preSubmitCommands.description%"
+                },
                 "cph.general.menuChoices": {
                     "type": "string",
                     "default": "cpp java kotlin js python c rust ruby csharp go haskell",
