@@ -59,6 +59,7 @@ export type prefSection =
     | 'general.autoShowJudge'
     | 'general.defaultLanguageTemplateFileLocation'
     | 'general.doTemplateFileVariableReplacement'
+    | 'general.saveProblemStatement'
     | 'general.remoteServerAddress'
     | 'general.showLiveUserCount'
     | 'general.hideOutputDifference';
@@ -103,6 +104,8 @@ export type Problem = {
     srcPath: string;
     local?: boolean;
     customCheckerPath?: string;
+    /** Problem statement HTML sent by Competitive Companion. Not persisted in the .prob file. */
+    statement?: string;
 };
 
 export type Case = {

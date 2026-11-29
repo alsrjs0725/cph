@@ -1,7 +1,7 @@
 import http from 'http';
 import config from './config';
 import { Problem, CphSubmitResponse, CphEmptyResponse } from './types';
-import { saveProblem } from './parser';
+import { saveProblem, saveStatement } from './parser';
 import * as vscode from 'vscode';
 import path from 'path';
 import { writeFileSync, readFileSync, existsSync } from 'fs';
@@ -17,6 +17,7 @@ import {
     includeProblemIndex,
     wordRegex,
     doTemplateFileVariableReplacement,
+    saveProblemStatement,
 } from './preferences';
 import { getProblemName } from './submit';
 import { spawn } from 'child_process';
@@ -223,6 +224,53 @@ export const getProblemFileName = (problem: Problem, ext: string) => {
     }
 };
 
+const lineCommentPrefix = (extn: string): string => {
+    switch (extn) {
+        case 'py':
+        case 'rb':
+            return '#';
+        case 'hs':
+            return '--';
+        default:
+            return '//';
+    }
+};
+
+/** Path of the statement file as shown in the source comment: relative to the source folder when possible. */
+const displayStatementPath = (srcPath: string, statementPath: string) => {
+    const relative = path.relative(path.dirname(srcPath), statementPath);
+    if (relative.startsWith('..') || path.isAbsolute(relative)) {
+        return statementPath;
+    }
+    return relative.split(path.sep).join('/');
+};
+
+/** Insert a comment pointing to the statement file at the top of the source, after a shebang if any. */
+const prependStatementComment = (
+    srcPath: string,
+    extn: string,
+    statementPath: string,
+) => {
+    const comment = `${lineCommentPrefix(
+        extn,
+    )} Problem statement: ${displayStatementPath(srcPath, statementPath)}`;
+    const contents = readFileSync(srcPath).toString();
+    let updated: string;
+    if (contents.startsWith('#!')) {
+        const newline = contents.indexOf('\n');
+        updated =
+            newline === -1
+                ? `${contents}\n${comment}\n`
+                : `${contents.slice(
+                      0,
+                      newline + 1,
+                  )}${comment}\n${contents.slice(newline + 1)}`;
+    } else {
+        updated = `${comment}\n${contents}`;
+    }
+    writeFileSync(srcPath, updated);
+};
+
 /** Handle the `problem` sent by Competitive Companion, such as showing the webview, opening an editor, managing layout etc. */
 const handleNewProblem = async (problem: Problem) => {
     globalThis.reporter.sendTelemetryEvent(telmetry.GET_PROBLEM_FROM_COMPANION);
@@ -277,6 +325,22 @@ const handleNewProblem = async (problem: Problem) => {
     const problemFileName = getProblemFileName(problem, extn);
     const srcPath = path.join(folder, problemFileName);
 
+    // The statement is saved to its own file, not into the .prob file / webview.
+    const statement = problem.statement;
+    delete problem.statement;
+    let statementPath: string | null = null;
+    if (
+        typeof statement === 'string' &&
+        statement !== '' &&
+        saveProblemStatement()
+    ) {
+        try {
+            statementPath = saveStatement(srcPath, statement);
+        } catch (err) {
+            globalThis.logger.error('Could not save problem statement', err);
+        }
+    }
+
     // Add fields absent in competitive companion.
     problem.srcPath = srcPath;
     problem.tests = problem.tests.map((testcase, index) => ({
@@ -285,7 +349,8 @@ const handleNewProblem = async (problem: Problem) => {
         id: randomId(index),
     }));
 
-    if (!existsSync(srcPath)) {
+    const isNewFile = !existsSync(srcPath);
+    if (isNewFile) {
         writeFileSync(srcPath, '');
 
         if (defaultLanguage) {
@@ -348,6 +413,10 @@ const handleNewProblem = async (problem: Problem) => {
                 }
             }
         }
+    }
+
+    if (isNewFile && statementPath !== null) {
+        prependStatementComment(srcPath, extn, statementPath);
     }
 
     saveProblem(srcPath, problem);

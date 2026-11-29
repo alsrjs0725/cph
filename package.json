@@ -432,6 +432,11 @@
                     "default": false,
                     "description": "Replace $var$ in the template file with its value. For example, replace $url$ with the problem's url. For more information, please refer to the user guide."
                 },
+                "cph.general.saveProblemStatement": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Save the problem statement sent by Competitive Companion as an HTML file in the .cph folder, and add a comment with its path at the top of newly created source files."
+                },
                 "cph.general.autoShowJudge": {
                     "type": "boolean",
                     "default": true,

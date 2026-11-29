@@ -145,6 +145,10 @@ export const doTemplateFileVariableReplacement = (): boolean => {
     return getPreference('general.doTemplateFileVariableReplacement');
 };
 
+export const saveProblemStatement = (): boolean => {
+    return getPreference('general.saveProblemStatement') ?? true;
+};
+
 export const getCCommand = (): string =>
     getPreference('language.c.Command') || 'gcc';
 export const getCppCommand = (): string =>
