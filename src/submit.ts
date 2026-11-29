@@ -7,7 +7,7 @@ import {
 } from './companion';
 import config from './config';
 import { getJudgeViewProvider } from './extension';
-import { isCodeforcesUrl } from './utils';
+import { isCodeforcesUrl, isAtCoderUrl } from './utils';
 import telmetry from './telmetry';
 import localize from './i18n';
 
@@ -98,7 +98,7 @@ export const submitToCodeForces = async () => {
         return;
     }
 
-    if (!isCodeforcesUrl(url)) {
+    if (!isCodeforcesUrl(url) && !isAtCoderUrl(url)) {
         vscode.window.showErrorMessage(
             localize('cph.submit.notCodeforces', 'Not a codeforces problem.'),
         );

@@ -597,15 +597,18 @@ function Judge(props: {
             console.error(err, problem);
             return null;
         }
+        const isCphSubmitSite =
+            url.hostname.endsWith('codeforces.com') ||
+            url.hostname === 'atcoder.jp';
         if (
-            !url.hostname.endsWith('codeforces.com') &&
+            !isCphSubmitSite &&
             url.hostname !== 'open.kattis.com' &&
             !url.hostname.endsWith('cses.fi')
         ) {
             return null;
         }
 
-        if (url.hostname.endsWith('codeforces.com')) {
+        if (isCphSubmitSite) {
             return (
                 <button className="btn btn-block" onClick={submitCf}>
                     <span className="icon">
