@@ -19,6 +19,7 @@ import {
     doTemplateFileVariableReplacement,
 } from './preferences';
 import { getProblemName } from './submit';
+import { getSubmissionCode } from './preSubmit';
 import { spawn } from 'child_process';
 import { getJudgeViewProvider } from './extension';
 import { words_in_text, toPascalCase } from './utilsPure';
@@ -83,10 +84,10 @@ export const submitKattisProblem = (problem: Problem) => {
 };
 
 /** Stores a response to be submitted to CF page soon. */
-export const storeSubmitProblem = (problem: Problem) => {
+export const storeSubmitProblem = async (problem: Problem) => {
     const srcPath = problem.srcPath;
     const problemName = getProblemName(problem.url);
-    const sourceCode = readFileSync(srcPath).toString();
+    const sourceCode = await getSubmissionCode(srcPath);
     const languageId = getLanguageId(problem.srcPath);
     savedResponse = {
         empty: false,

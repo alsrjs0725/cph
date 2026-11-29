@@ -105,7 +105,12 @@ export const submitToCodeForces = async () => {
         return;
     }
 
-    storeSubmitProblem(problem);
+    try {
+        await storeSubmitProblem(problem);
+    } catch (err) {
+        globalThis.logger.error(err);
+        return;
+    }
     if (hasSubmitServerFailed()) {
         getJudgeViewProvider().extensionToJudgeViewMessage({
             command: 'submit-server-failed',

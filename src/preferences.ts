@@ -249,3 +249,7 @@ export const getLanguageId = (srcPath: string): number => {
     globalThis.logger.error("Couldn't find id for compiler " + compiler);
     return -1;
 };
+
+/** Map of language (e.g. "cpp", "python") to a command run before submit. */
+export const getPreSubmitCommandsPref = (): Record<string, string> =>
+    getPreference('general.preSubmitCommands') || {};

@@ -61,7 +61,8 @@ export type prefSection =
     | 'general.doTemplateFileVariableReplacement'
     | 'general.remoteServerAddress'
     | 'general.showLiveUserCount'
-    | 'general.hideOutputDifference';
+    | 'general.hideOutputDifference'
+    | 'general.preSubmitCommands';
 
 export type Language = {
     name: LangNames;
