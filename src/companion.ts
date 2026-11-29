@@ -18,7 +18,14 @@ import {
     wordRegex,
     doTemplateFileVariableReplacement,
     saveProblemStatement,
+    getStatementTranslateCommand,
+    getStatementTranslateExtension,
 } from './preferences';
+import {
+    buildTranslateCommand,
+    getTranslatedStatementPath,
+    runStatementTranslation,
+} from './statementTranslate';
 import { getProblemName } from './submit';
 import { spawn } from 'child_process';
 import { getJudgeViewProvider } from './extension';
@@ -245,15 +252,29 @@ const displayStatementPath = (srcPath: string, statementPath: string) => {
     return relative.split(path.sep).join('/');
 };
 
-/** Insert a comment pointing to the statement file at the top of the source, after a shebang if any. */
+/** Insert comments pointing to the statement files at the top of the source, after a shebang if any. */
 const prependStatementComment = (
     srcPath: string,
     extn: string,
     statementPath: string,
+    translatedPath: string | null,
 ) => {
-    const comment = `${lineCommentPrefix(
-        extn,
-    )} Problem statement: ${displayStatementPath(srcPath, statementPath)}`;
+    const prefix = lineCommentPrefix(extn);
+    const lines = [
+        `${prefix} Problem statement: ${displayStatementPath(
+            srcPath,
+            statementPath,
+        )}`,
+    ];
+    if (translatedPath !== null) {
+        lines.push(
+            `${prefix} Translated statement: ${displayStatementPath(
+                srcPath,
+                translatedPath,
+            )}`,
+        );
+    }
+    const comment = lines.join('\n');
     const contents = readFileSync(srcPath).toString();
     let updated: string;
     if (contents.startsWith('#!')) {
@@ -329,6 +350,7 @@ const handleNewProblem = async (problem: Problem) => {
     const statement = problem.statement;
     delete problem.statement;
     let statementPath: string | null = null;
+    let translatedPath: string | null = null;
     if (
         typeof statement === 'string' &&
         statement !== '' &&
@@ -336,6 +358,23 @@ const handleNewProblem = async (problem: Problem) => {
     ) {
         try {
             statementPath = saveStatement(srcPath, statement);
+            const translateCommand = getStatementTranslateCommand();
+            if (translateCommand !== '') {
+                translatedPath = getTranslatedStatementPath(
+                    statementPath,
+                    getStatementTranslateExtension(),
+                );
+                runStatementTranslation(
+                    buildTranslateCommand(translateCommand, {
+                        statement: statementPath,
+                        output: translatedPath,
+                        src: srcPath,
+                        url: problem.url,
+                    }),
+                    folder,
+                    translatedPath,
+                );
+            }
         } catch (err) {
             globalThis.logger.error('Could not save problem statement', err);
         }
@@ -416,7 +455,7 @@ const handleNewProblem = async (problem: Problem) => {
     }
 
     if (isNewFile && statementPath !== null) {
-        prependStatementComment(srcPath, extn, statementPath);
+        prependStatementComment(srcPath, extn, statementPath, translatedPath);
     }
 
     saveProblem(srcPath, problem);

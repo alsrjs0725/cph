@@ -60,6 +60,8 @@ export type prefSection =
     | 'general.defaultLanguageTemplateFileLocation'
     | 'general.doTemplateFileVariableReplacement'
     | 'general.saveProblemStatement'
+    | 'general.statementTranslateCommand'
+    | 'general.statementTranslateExtension'
     | 'general.remoteServerAddress'
     | 'general.showLiveUserCount'
     | 'general.hideOutputDifference';
