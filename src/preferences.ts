@@ -2,6 +2,7 @@ import { workspace } from 'vscode';
 import type { prefSection } from './types';
 import config from './config';
 import path from 'path';
+import os from 'os';
 import fs from 'fs';
 import * as vscode from 'vscode';
 import localize from './i18n';
@@ -261,5 +262,11 @@ export const getLanguageId = (srcPath: string): number => {
 };
 
 /** Map of language (e.g. "cpp", "python") to a command run before submit. */
+/** Directory containing the `atcoder` folder of AtCoder Library, or ''. */
+export const getAclPathPref = (): string => {
+    const p: string = (getPreference('general.aclPath') || '').trim();
+    return p.startsWith('~') ? path.join(os.homedir(), p.slice(1)) : p;
+};
+
 export const getPreSubmitCommandsPref = (): Record<string, string> =>
     getPreference('general.preSubmitCommands') || {};

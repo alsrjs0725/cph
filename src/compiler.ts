@@ -9,6 +9,7 @@ import {
     getSaveLocationPref,
     getHideStderrorWhenCompiledOK,
     getDefaultOnlineJudge,
+    getAclPathPref,
 } from './preferences';
 import * as vscode from 'vscode';
 import { getJudgeViewProvider } from './extension';
@@ -90,6 +91,9 @@ const getFlags = (language: Language, srcPath: string): string[] => {
                 '-D',
                 'CPH',
             ];
+            if (getAclPathPref()) {
+                ret.push('-I', getAclPathPref());
+            }
             if (onlineJudgeEnv) {
                 ret.push('-D');
                 ret.push('ONLINE_JUDGE');

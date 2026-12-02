@@ -395,6 +395,11 @@
                     },
                     "markdownDescription": "%cph.general.preSubmitCommands.description%"
                 },
+                "cph.general.aclPath": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "%cph.general.aclPath.description%"
+                },
                 "cph.general.menuChoices": {
                     "type": "string",
                     "default": "cpp java kotlin js python c rust ruby csharp go haskell",

@@ -64,6 +64,7 @@
     "cph.general.defaultLanguage.title": "새 문제의 기본 언어",
     "cph.general.defaultLanguage.description": "Competitive Companion을 통해 가져온 문제의 기본 언어입니다. (None으로 설정하면 매번 언어를 선택하는 옵션이 표시됩니다)",
     "cph.general.preSubmitCommands.description": "제출 전에 실행할 명령어입니다. 언어별(예: `cpp`, `python`)로 지정합니다. 명령은 소스 파일이 있는 폴더에서 실행되며, 파일 대신 표준 출력(stdout)이 제출됩니다. 치환자: `${file}`, `${fileDirname}`, `${fileBasename}`, `${fileBasenameNoExtension}`, `${output}`(사용 시 stdout 대신 이 파일의 내용을 제출). AtCoder Library 예시: `{\"cpp\": \"python3 /path/to/ac-library/expander.py --lib /path/to/ac-library --console ${file}\"}`. 비워두면 파일을 그대로 제출합니다.",
+    "cph.general.aclPath.description": "AtCoder Library 폴더 경로(`atcoder/` 폴더가 들어있는 폴더), 예: `~/ac-library`. 설정하면 C++ 컴파일 시 `-I`로 추가되고, 제출 시 `#include <atcoder/...>` 줄이 헤더 내용으로 펼쳐져 제출됩니다. `cph.general.preSubmitCommands`에 `cpp` 항목이 있으면 그것이 우선합니다.",
     "cph.general.menuChoices.description": "Competitive Companion을 통해 문제를 가져올 때 메뉴에 표시될 언어들입니다(공백으로 구분, 위에서 아래 순서). 예: 'java python'은 java를 맨 위에, 그 다음에 python을 표시합니다.",
     "cph.general.useShortCodeForcesName.description": "Codeforces 문제의 경우 전체 이름 대신 짧은 ID(예: 144C)를 생성된 파일 이름으로 사용합니다.",
     "cph.general.useShortLuoguName.description": "Luogu 문제의 경우 전체 이름 대신 짧은 ID(예: P1145 / U123456)를 생성된 파일 이름으로 사용합니다.",
