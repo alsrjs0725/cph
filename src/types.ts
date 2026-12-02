@@ -65,8 +65,7 @@ export type prefSection =
     | 'general.remoteServerAddress'
     | 'general.showLiveUserCount'
     | 'general.hideOutputDifference'
-    | 'general.preSubmitCommands'
-    | 'general.aclPath';
+    | 'general.preSubmitCommands';
 
 export type Language = {
     name: LangNames;

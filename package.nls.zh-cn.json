@@ -64,7 +64,6 @@
     "cph.general.defaultLanguage.title": "新题目的默认语言",
     "cph.general.defaultLanguage.description": "通过 Competitive Companion 导入题目的默认语言（选择 'none' 将在每次导入时提示选择语言）。",
     "cph.general.preSubmitCommands.description": "Commands run before submitting, keyed by language (e.g. `cpp`, `python`). The command runs in the source file's directory and its stdout is submitted instead of the file. Placeholders: `${file}`, `${fileDirname}`, `${fileBasename}`, `${fileBasenameNoExtension}`, `${output}` (if used, the content of this file is submitted instead of stdout). Example for AtCoder Library: `{\"cpp\": \"python3 /path/to/ac-library/expander.py --lib /path/to/ac-library --console ${file}\"}`. Leave empty to submit the file as-is.",
-    "cph.general.aclPath.description": "Path to the AtCoder Library directory (the folder that contains `atcoder/`), e.g. `~/ac-library`. When set, it is added as `-I` when compiling C++, and `#include <atcoder/...>` lines are expanded into the submitted code. A `cpp` entry in `cph.general.preSubmitCommands` takes precedence.",
     "cph.general.menuChoices.description": "通过 Competitive Companion 导入题目时，菜单中显示的语言（空格分隔，从上到下排序）。例如 'java python' 将先显示 Java，然后是 Python。",
     "cph.general.useShortCodeForcesName.description": "为生成的题目文件使用短 ID（如 144C），而不是 Codeforces 题目的完整名称。",
     "cph.general.useShortLuoguName.description": "为生成的题目文件使用短 ID（如 P1145 / U123456），而不是洛谷题目的完整名称。",

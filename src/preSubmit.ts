@@ -3,8 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from 'fs';
 import os from 'os';
 import path from 'path';
 import * as vscode from 'vscode';
-import { getAclPathPref, getPreSubmitCommandsPref } from './preferences';
-import { expandAcl, usesAcl } from './aclExpander';
+import { getPreSubmitCommandsPref } from './preferences';
 import localize from './i18n';
 
 const PRE_SUBMIT_TIMEOUT_MS = 30000;
@@ -54,24 +53,7 @@ const quote = (s: string): string =>
 export const getSubmissionCode = async (srcPath: string): Promise<string> => {
     const template = getPreSubmitCommand(srcPath);
     if (!template) {
-        const source = readFileSync(srcPath).toString();
-        const aclPath = getAclPathPref();
-        const isCpp = languageKeys(srcPath)[0] === 'cpp';
-        if (!isCpp || !aclPath || !usesAcl(source)) {
-            return source;
-        }
-        try {
-            return expandAcl(source, aclPath);
-        } catch (e) {
-            vscode.window.showErrorMessage(
-                localize(
-                    'cph.submit.preSubmitFailed',
-                    'Pre-submit command failed: {0}',
-                    String((e as Error).message ?? e),
-                ),
-            );
-            throw e;
-        }
+        return readFileSync(srcPath).toString();
     }
 
     const tmpDir = mkdtempSync(path.join(os.tmpdir(), 'cph-submit-'));
