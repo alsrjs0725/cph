@@ -178,6 +178,9 @@ export const isLuoguUrl = (url: URL): boolean => {
 export const isAtCoderUrl = (url: URL): boolean => {
     return url.hostname === 'atcoder.jp';
 };
+export const isBaekjoonUrl = (url: URL): boolean => {
+    return url.hostname === 'acmicpc.net' || url.hostname === 'www.acmicpc.net';
+};
 
 export const ocAppend = (string: string) => {
     oc.append(string);

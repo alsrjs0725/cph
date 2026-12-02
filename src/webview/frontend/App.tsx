@@ -599,7 +599,9 @@ function Judge(props: {
         }
         const isCphSubmitSite =
             url.hostname.endsWith('codeforces.com') ||
-            url.hostname === 'atcoder.jp';
+            url.hostname === 'atcoder.jp' ||
+            url.hostname === 'acmicpc.net' ||
+            url.hostname === 'www.acmicpc.net';
         if (
             !isCphSubmitSite &&
             url.hostname !== 'open.kattis.com' &&
